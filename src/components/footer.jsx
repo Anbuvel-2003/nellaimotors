@@ -57,11 +57,11 @@ function Footer() {
                   Services
                 </h2>
               </a>
-              <a href="/gallery">
+              {/* <a href="/gallery">
                 <h2 className="text-[16px] capitalize text-[#6e6e6e] !pb-2 hover:text-white">
                   Gallery
                 </h2>
-              </a>
+              </a> */}
               <a href="/aboutus">
                 <h2 className="text-[16px] capitalize text-[#6e6e6e] !pb-2 hover:text-white">
                   About Us

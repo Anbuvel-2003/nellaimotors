@@ -72,23 +72,23 @@ const NavBar = () => {
         },
         {
             title: "Services",
-            path: "/services",
+            path: "/Service",
         },
-        {
-            title: "Gallery",
-            path: "/portfolio",
-        },
+        // {
+        //     title: "Gallery",
+        //     path: "/gallery",
+        // },
         {
             title: "About Us",
-            path: "/aboutUs"
+            path: "/AboutUs"
         },
         {
             title: "Contact Us",
-            path: "/contactUs"
+            path: "/Contactus"
         },
         {
             title: "Book Service",
-            path: "/contactUs"
+            path: "/Appointment"
         },
     ];
 
