@@ -1,35 +1,74 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+import { useEffect, useState } from "react";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
+
+
+
+function Layout() {
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+
+      <NavBar />
+      <Outlet />
+      <Footer />
     </>
-  )
+  );
+}
+import { Outlet } from "react-router-dom";
+import Homepage from "./pages/homepage";
+import Contactus from "./pages/contactus";
+import AboutUs from "./pages/aboutus";
+import Gallery from "./pages/gallery";
+import Service from "./pages/servicepage";
+import Appointment from "./pages/appointment";
+import Terms from "./pages/terms";
+import Privacy from "./pages/privacy";
+import NavBar from "./components/navbar";
+import Footer from "./components/footer";
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <Layout />,
+    children: [
+      {
+        path: "/",
+        element: <Homepage />,
+      },
+      {
+        path: "/Contactus",
+        element: <Contactus />,
+      },
+      {
+        path: "/AboutUs",
+        element: <AboutUs />,
+      },
+      {
+        path: "/gallery",
+        element: <Gallery />,
+      },
+      {
+        path: "/Service",
+        element: <Service />,
+      },
+      {
+        path: "/Appointment",
+        element: <Appointment />,
+      },
+      {
+        path: "/terms",
+        element: <Terms />,
+      },
+      {
+        path: "/privacy",
+        element: <Privacy />,
+      }
+    ],
+  },
+]);
+
+function App() {
+  return <RouterProvider router={router} />;
 }
 
-export default App
+export default App;
