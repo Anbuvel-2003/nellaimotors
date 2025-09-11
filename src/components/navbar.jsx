@@ -1,127 +1,11 @@
 
 import React, { useState, useEffect, useRef } from "react";
-// import Logo from "../img/main_logo.png";
-// import Logo1 from "../img/va_favicon.png";
+import Logo from "../../public/nellaimotors.jpeg";
 import { CiMobile3, CiSettings } from "react-icons/ci";
 import { LuBrainCircuit, LuCloudCog, LuMonitorCog } from "react-icons/lu";
 import { FaPencilRuler } from "react-icons/fa";
 import { AiOutlineShoppingCart } from "react-icons/ai";
 import { TbBrandSpeedtest } from "react-icons/tb";
-
-// Dropdown component for better organization
-const DropdownMenu = ({ items, isOpen, isHorizontal = false }) => {
-    return (
-        <div
-            className={`absolute top-full left-1/2  transform -translate-x-1/2
-      mt-6 !py-6 bg-white hover:shadow-3xl flex backdrop-blur-sm shadow-lg rounded-md z-50 transition-all duration-300 ease-in-out
-       ${isOpen
-                    ? "opacity-100 translate-y-0"
-                    : "opacity-0 -translate-y-2 pointer-events-none"
-                }
-      `}
-        >
-            <div className={`${isHorizontal ? "grid justify-between !px-12" : ""}`}>
-                {items.map((item, idx) => {
-                    return (
-                        <div
-                            key={idx}
-                            className={`relative ${isHorizontal
-                                ? "flex flex-col items-start w-1/2"
-                                : "flex flex-wrap"
-                                }`}
-                        >
-                            <div className="bg-transparent !px-2 !py-2  rounded-lg  transition-all duration-300 group ">
-                                <div className="flex justify-center items-center !gap-2">
-                                    {item?.id == 1 ? (
-                                        <div
-                                            className={`flex justify-center items-center transition-all duration-300 
-                       bg-[#9F70FD]
-                       !p-3 rounded-full`}
-                                        >
-                                            <CiSettings size={30} style={{ color: "white" }} />
-                                        </div>
-                                    ) : item?.id == 2 ? (
-                                        <div
-                                            className={`flex justify-center items-center transition-all duration-300 
-                       bg-[#9F70FD]
-                       !p-3 rounded-full`}
-                                        >
-                                            <LuCloudCog size={30} style={{ color: "white" }} />
-                                        </div>
-                                    ) : item?.id == 3 ? (
-                                        <div
-                                            className={`flex justify-center items-center transition-all duration-300 
-                       bg-[#9F70FD]
-                       !p-3 rounded-full`}
-                                        >
-                                            <CiMobile3 size={30} style={{ color: "white" }} />
-                                        </div>
-                                    ) : item?.id == 4 ? (
-                                        <div
-                                            className={`flex justify-center items-center transition-all duration-300 
-                       bg-[#9F70FD]
-                       !p-3 rounded-full`}
-                                        >
-                                            <LuMonitorCog size={30} style={{ color: "white" }} />
-                                        </div>
-                                    ) : item?.id == 5 ? (
-                                        <div
-                                            className={`flex justify-center items-center transition-all duration-300 
-                       bg-[#9F70FD]
-                       !p-3 rounded-full`}
-                                        >
-                                            <AiOutlineShoppingCart
-                                                size={30}
-                                                style={{ color: "white" }}
-                                            />
-                                        </div>
-                                    ) : item?.id == 6 ? (
-                                        <div
-                                            className={`flex justify-center items-center transition-all duration-300 
-                       bg-[#9F70FD]
-                       !p-3 rounded-full`}
-                                        >
-                                            <FaPencilRuler size={30} style={{ color: "white" }} />
-                                        </div>
-                                    ) : item?.id == 7 ? (
-                                        <div
-                                            className={`flex justify-center items-center transition-all duration-300 
-                       bg-[#9F70FD]
-                       !p-3 rounded-full`}
-                                        >
-                                            <LuBrainCircuit size={30} style={{ color: "white" }} />
-                                        </div>
-                                    ) : (
-                                        <div
-                                            className={`flex justify-center items-center transition-all duration-300 
-                       bg-[#9F70FD]
-                       !p-3 rounded-full`}
-                                        >
-                                            <TbBrandSpeedtest size={30} style={{ color: "white" }} />
-                                        </div>
-                                    )}
-
-                                    <div>
-                                        <a
-                                            href={item.path}
-                                            className={`${isHorizontal
-                                                ? "px-4 whitespace-nowrap"
-                                                : "block px-6 !py-3 mb-2"
-                                                } uppercase text-sm font-syne tracking-wide text-black group-hover:text-transparent group-hover:bg-[#9F70FD] group-hover:bg-clip-text duration-200 text-center`}
-                                        >
-                                            {item.title}
-                                        </a>
-
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    );
-                })}
-            </div>
-        </div>
-    );
-};
 
 const NavBar = () => {
     const [isVisible, setIsVisible] = useState(true);
@@ -211,26 +95,26 @@ const NavBar = () => {
     return (
         <nav
             className={`fixed top-0 w-full z-50 transition-all duration-300 
-                ${isScrolled ? "bg-white text-black shadow-md" : "bg-transparent text-white"}
+                ${isScrolled ? "bg-[#010066] text-[#B8BFC6] shadow-md" : "bg-[#010066] text-[#B8BFC6]"}
                 ${isVisible ? "translate-y-0" : "-translate-y-full"}`}
         >
             <div className="  px-4">
                 <div className="flex  lg:justify-start justify-between w-[95vw]  items-center h-16">
                     {/* Logo - moved significantly to the right */}
                     <div className="flex-shrink-0 ml-32 lg:!pl-15 hidden lg:block cursor-pointer ">
-                        {/* <a href="/"><img
+                        <a href="/"><img
                             src={Logo}
                             alt={`client-`}
                             className="w-fit h-[40px]"
                         />
-                        </a> */}
+                        </a>
                     </div>
                     <div className="flex-shrink-0 ml-32 md:!pt-5 !pt-3  !pl-10 lg:hidden block ">
-                        {/* <img
-                            src={Logo1}
+                        <img
+                            src={Logo}
                             alt={`client-`}
                             className="w-fit h-[40px]"
-                        /> */}
+                        />
                     </div>
 
                     {/* Desktop Navigation - improved spacing */}
@@ -249,8 +133,8 @@ const NavBar = () => {
                             >
                                 <a
                                     href={link.path}
-                                    className="relative group flex items-center  text-lg font-manrope text-black 
-                                     hover:text-[#2C48A2] hover:bg-clip-text transition-all duration-700 ease-in-out"
+                                    className="relative group flex items-center  text-[18px]  text-white
+                                     hover:text-white hover:bg-clip-text transition-all duration-700 ease-in-out"
                                     style={{ letterSpacing: "0.10em" }}
                                 >
                                     {link.title}
@@ -259,7 +143,7 @@ const NavBar = () => {
                                             ▾
                                         </span>
                                     )}
-                                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#2C48A2]   group-hover:w-full transition-all duration-300"></span>
+                                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-white   group-hover:w-full transition-all duration-300"></span>
                                 </a>
                                 {/* Dropdown Menu */}
                                 {link.dropdown && (
