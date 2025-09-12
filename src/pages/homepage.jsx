@@ -3,7 +3,7 @@ import Faq from '../components/faq'
 import { FaAward } from "react-icons/fa";
 import { AiFillThunderbolt } from "react-icons/ai";
 import { RiMotorbikeFill } from "react-icons/ri";
-
+import bike1 from '../assets/bike.jpg';
 
 function Homepage() {
   const [count, setCount] = useState(0)
@@ -13,6 +13,22 @@ function Homepage() {
 
     <div className='bg-red-900 flex w-screen h-screen'>
         <h2>homepage</h2>
+    </div>
+    <div className='lg:!m-20 md:!m-15 !m-10  rounded-[10px] bg-[#EBEAFF]'>
+      <div className='grid md:grid-cols-3 grid-cols-1 gap-10 place-items-center'>
+        <div className=' md:w-[200px] md:h-[200px] lg:w-[200px] lg:h-[200px] !w-[100px] !h-[100px] flex flex-col justify-center items-center'>
+          <h2 className='md:text-[50px] lg:text-[50px] !text-[30px] text-[#010066] font-mono'>25+</h2>
+          <h5 className='text-[20px]  '>year's</h5>
+        </div>
+        <div className='md:w-[200px] md:h-[200px] lg:w-[200px] lg:h-[200px] !w-[100px] !h-[100px] flex flex-col justify-center items-center'>
+          <h2 className='md:text-[50px] lg:text-[50px] !text-[30px] text-[#010066] font-mono'>3+</h2>
+          <h5 className='text-[20px]'>Branch</h5>
+        </div>
+        <div className='md:w-[200px] md:h-[200px] lg:w-[200px] lg:h-[200px] !w-[100px] !h-[100px] flex flex-col justify-center items-center'>
+          <h2 className='md:text-[50px] lg:text-[50px] !text-[30px] text-[#010066] font-mono'>1lak</h2>
+          <h5 className='text-[20px]'>Customers</h5>
+        </div>
+      </div>
     </div>
     {/* Our mission */}
       <div>
@@ -94,6 +110,18 @@ function Homepage() {
               </div>
             </div>
           </div>
+
+          {/*  shop */}
+    <div className='!mt-[5%] w-full h-[500px] relative'>
+      <img src={bike1} className='w-[100%] h-[100%] object-cover opacity-60 bg-[#EBEAFF]' />
+      <div className='absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] !bg-[#EBEAFF] lg:!p-20 md:!p-15 !p-7 rounded-[20px] opacity-60 '>
+        <h3 className='md:text-[25px] text-[18px] font-bold lg:text-[30px] text-[#010066]'>Ready to Upgrade Your Bike or Book a Service?</h3>
+        <div className='lg:!mt-5 md:!mt-3 !mt-2  '>
+          <h3 className='text-center !p-3 border border-[#010066] cursor-pointer hover:bg-[#010066] hover:text-white rounded-[10px] md:text-[20px] text-[15px] text-[#010066]'>Book Service</h3>
+        </div>
+        <h4></h4>
+      </div>
+    </div>
     <Faq/>
     </div>
   )
